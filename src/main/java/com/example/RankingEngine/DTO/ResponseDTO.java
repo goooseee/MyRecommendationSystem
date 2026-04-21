@@ -2,9 +2,8 @@ package com.example.RankingEngine.DTO;
 
 import java.util.List;
 
-import com.example.RankingEngine.DTO.Enum.Type;
-
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,14 +12,11 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class MovieDTO {
+@Builder
+public class ResponseDTO {
 	
-	private String title;
+	private long userId;
 	
-	private List<Type> type;
-	
-	private long durationOfMovieSeconds;
-	
-	private double rating;
-	
+	private List<Long> moviesId;
+
 }
