@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.RecomendationSystem.DTO.ResponseDTO;
 import com.example.RecomendationSystem.Entity.Movie;
+import com.example.RecomendationSystem.Repository.MovieRepository;
 import com.example.RecomendationSystem.Service.MovieService;
 
 import lombok.RequiredArgsConstructor;
@@ -15,15 +16,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ResponseDTOtoMovie {
 	
-	private final MovieService movieService;
+	private final MovieRepository movieRepository;
 	
 	public List<Movie> mapToMovie(ResponseDTO dto){
-		List<Movie> movies = new ArrayList<>();
-		List<Long> ids = dto.getMoviesId();
-		for(Long id : ids) {
-			movies.add( movieService.getById( id ) );
-		}
-		return movies;
+		return movieRepository.findAllById( dto.getMoviesId() );
 	}
 	
 }

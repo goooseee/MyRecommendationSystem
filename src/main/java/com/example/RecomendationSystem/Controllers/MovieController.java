@@ -4,10 +4,12 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.RecomendationSystem.Clients.ScoringClient;
@@ -24,6 +26,8 @@ import com.example.RecomendationSystem.Service.UserServiceImpl;
 import lombok.RequiredArgsConstructor;
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/movies")
+@CrossOrigin(origins = "*")
 public class MovieController {
 	
 	//private final RecomendationService recomendationService;
@@ -40,10 +44,14 @@ public class MovieController {
 	public void addMovie(@RequestBody CreateMovieDTO createMovieDTO) {
 		movieService.saveMovie( createMovieDTO );
 	}
-	@GetMapping("/getList")
+	@GetMapping
 	public List<Movie> showMovieList(){
 		//User user = userService.getUserFromContext();
 		ResponseDTO dto = scoringClient.getRecommend( 1 );
+		System.out.println( "=====> ДАННЫЕ ОТ FEIGN (dto): " + dto );
+		System.out.println( "hiiiiiiiiiiiiiiiiiiiiiiiii" );
+		List<Movie> movies = responseDTOtoMovie.mapToMovie( dto );
+	    System.out.println( "=====> ПОСЛЕ МАППЕРА (movies): " + movies );
 		return responseDTOtoMovie.mapToMovie( dto );
 	}
 	@DeleteMapping("/deleteAllMovies")

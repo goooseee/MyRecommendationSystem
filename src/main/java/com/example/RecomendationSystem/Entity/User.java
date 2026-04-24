@@ -38,8 +38,8 @@ public class User implements UserDetails{
 	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 	private List<WatchedHistory> history;
 	
-	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-	private List<UserPreference> preferences;
+//	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+//	private List<UserPreference> preferences;
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {

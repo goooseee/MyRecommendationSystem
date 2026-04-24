@@ -1,0 +1,1557 @@
+commit 37d7dfd429c25705bb3dba0ee6ef495ae05a9d6e
+Author: goooseee <157685972+goooseee@users.noreply.github.com>
+Date:   Thu Mar 19 10:09:59 2026 +0500
+
+    implement recommendation logic with Stream API and DTO
+
+diff --git a/.classpath b/.classpath
+new file mode 100644
+index 0000000..961b063
+--- /dev/null
++++ b/.classpath
+@@ -0,0 +1,25 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<classpath>
++	<classpathentry kind="src" output="bin/main" path="src/main/java">
++		<attributes>
++			<attribute name="gradle_scope" value="main"/>
++			<attribute name="gradle_used_by_scope" value="main,test"/>
++		</attributes>
++	</classpathentry>
++	<classpathentry kind="src" output="bin/main" path="src/main/resources">
++		<attributes>
++			<attribute name="gradle_scope" value="main"/>
++			<attribute name="gradle_used_by_scope" value="main,test"/>
++		</attributes>
++	</classpathentry>
++	<classpathentry kind="src" output="bin/test" path="src/test/java">
++		<attributes>
++			<attribute name="gradle_scope" value="test"/>
++			<attribute name="gradle_used_by_scope" value="test"/>
++			<attribute name="test" value="true"/>
++		</attributes>
++	</classpathentry>
++	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-21/"/>
++	<classpathentry kind="con" path="org.eclipse.buildship.core.gradleclasspathcontainer"/>
++	<classpathentry kind="output" path="bin/default"/>
++</classpath>
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..8af972c
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,3 @@
++/gradlew text eol=lf
++*.bat text eol=crlf
++*.jar binary
+diff --git a/.gradle/9.3.1/checksums/checksums.lock b/.gradle/9.3.1/checksums/checksums.lock
+new file mode 100644
+index 0000000..947a19c
+Binary files /dev/null and b/.gradle/9.3.1/checksums/checksums.lock differ
+diff --git a/.gradle/9.3.1/checksums/sha1-checksums.bin b/.gradle/9.3.1/checksums/sha1-checksums.bin
+new file mode 100644
+index 0000000..24c471e
+Binary files /dev/null and b/.gradle/9.3.1/checksums/sha1-checksums.bin differ
+diff --git a/.gradle/9.3.1/executionHistory/executionHistory.lock b/.gradle/9.3.1/executionHistory/executionHistory.lock
+new file mode 100644
+index 0000000..b649d3e
+Binary files /dev/null and b/.gradle/9.3.1/executionHistory/executionHistory.lock differ
+diff --git a/.gradle/9.3.1/fileChanges/last-build.bin b/.gradle/9.3.1/fileChanges/last-build.bin
+new file mode 100644
+index 0000000..f76dd23
+Binary files /dev/null and b/.gradle/9.3.1/fileChanges/last-build.bin differ
+diff --git a/.gradle/9.3.1/fileHashes/fileHashes.lock b/.gradle/9.3.1/fileHashes/fileHashes.lock
+new file mode 100644
+index 0000000..589c6cf
+Binary files /dev/null and b/.gradle/9.3.1/fileHashes/fileHashes.lock differ
+diff --git a/.gradle/9.3.1/gc.properties b/.gradle/9.3.1/gc.properties
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.gradle/buildOutputCleanup/buildOutputCleanup.lock b/.gradle/buildOutputCleanup/buildOutputCleanup.lock
+new file mode 100644
+index 0000000..0326f5e
+Binary files /dev/null and b/.gradle/buildOutputCleanup/buildOutputCleanup.lock differ
+diff --git a/.gradle/buildOutputCleanup/cache.properties b/.gradle/buildOutputCleanup/cache.properties
+new file mode 100644
+index 0000000..bddb7df
+--- /dev/null
++++ b/.gradle/buildOutputCleanup/cache.properties
+@@ -0,0 +1,2 @@
++#Wed Feb 25 13:04:49 YEKT 2026
++gradle.version=9.3.1
+diff --git a/.gradle/vcs-1/gc.properties b/.gradle/vcs-1/gc.properties
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.project b/.project
+new file mode 100644
+index 0000000..eaa8340
+--- /dev/null
++++ b/.project
+@@ -0,0 +1,23 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>RecomendationSystem</name>
++	<comment></comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.jdt.core.javabuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.buildship.core.gradleprojectbuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.jdt.core.javanature</nature>
++		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
++	</natures>
++</projectDescription>
+diff --git a/.settings/org.eclipse.buildship.core.prefs b/.settings/org.eclipse.buildship.core.prefs
+new file mode 100644
+index 0000000..a40ec5d
+--- /dev/null
++++ b/.settings/org.eclipse.buildship.core.prefs
+@@ -0,0 +1,13 @@
++arguments=
++auto.sync=false
++build.scans.enabled=false
++connection.gradle.distribution=GRADLE_DISTRIBUTION(WRAPPER)
++connection.project.dir=
++eclipse.preferences.version=1
++gradle.user.home=
++java.home=
++jvm.arguments=
++offline.mode=false
++override.workspace.settings=false
++show.console.view=true
++show.executions.view=true
+diff --git a/HELP.md b/HELP.md
+new file mode 100644
+index 0000000..15a0f1e
+--- /dev/null
++++ b/HELP.md
+@@ -0,0 +1,25 @@
++# Getting Started
++
++### Reference Documentation
++For further reference, please consider the following sections:
++
++* [Official Gradle documentation](https://docs.gradle.org)
++* [Spring Boot Gradle Plugin Reference Guide](https://docs.spring.io/spring-boot/4.0.3/gradle-plugin)
++* [Create an OCI image](https://docs.spring.io/spring-boot/4.0.3/gradle-plugin/packaging-oci-image.html)
++* [Spring Web](https://docs.spring.io/spring-boot/4.0.3/reference/web/servlet.html)
++* [Spring Boot DevTools](https://docs.spring.io/spring-boot/4.0.3/reference/using/devtools.html)
++* [Spring Data JPA](https://docs.spring.io/spring-boot/4.0.3/reference/data/sql.html#data.sql.jpa-and-spring-data)
++
++### Guides
++The following guides illustrate how to use some features concretely:
++
++* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
++* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
++* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
++* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
++
++### Additional Links
++These additional references should also help you:
++
++* [Gradle Build Scans – insights for your project's build](https://scans.gradle.com#gradle)
++
+diff --git a/bin/main/application.properties b/bin/main/application.properties
+new file mode 100644
+index 0000000..63985fd
+--- /dev/null
++++ b/bin/main/application.properties
+@@ -0,0 +1,9 @@
++spring.application.name=RecomendationSystem
++
++spring.datasource.url=jdbc:postgresql://localhost:5433/RecomendSystem
++spring.datasource.username=postgres
++spring.datasource.password=192837
++spring.datasource.driver-class-name=org.postgresql.Driver
++spring.jpa.hibernate.ddl-auto=update
++spring.jpa.show-sql=true
++spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+\ No newline at end of file
+diff --git a/build.gradle b/build.gradle
+new file mode 100644
+index 0000000..256ad57
+--- /dev/null
++++ b/build.gradle
+@@ -0,0 +1,41 @@
++plugins {
++	id 'java'
++	id 'org.springframework.boot' version '4.0.3'
++	id 'io.spring.dependency-management' version '1.1.7'
++}
++
++group = 'com.example'
++version = '0.0.1-SNAPSHOT'
++description = 'Demo project for Spring Boot'
++
++java {
++	toolchain {
++		languageVersion = JavaLanguageVersion.of(21)
++	}
++}
++
++configurations {
++	compileOnly {
++		extendsFrom annotationProcessor
++	}
++}
++
++repositories {
++	mavenCentral()
++}
++
++dependencies {
++	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
++	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
++	compileOnly 'org.projectlombok:lombok'
++	developmentOnly 'org.springframework.boot:spring-boot-devtools'
++	runtimeOnly 'org.postgresql:postgresql'
++	annotationProcessor 'org.projectlombok:lombok'
++	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
++	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
++	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
++}
++
++tasks.named('test') {
++	useJUnitPlatform()
++}
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+new file mode 100644
+index 0000000..37f78a6
+--- /dev/null
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -0,0 +1,7 @@
++distributionBase=GRADLE_USER_HOME
++distributionPath=wrapper/dists
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.3.1-bin.zip
++networkTimeout=10000
++validateDistributionUrl=true
++zipStoreBase=GRADLE_USER_HOME
++zipStorePath=wrapper/dists
+diff --git a/gradlew b/gradlew
+new file mode 100644
+index 0000000..adff685
+--- /dev/null
++++ b/gradlew
+@@ -0,0 +1,248 @@
++#!/bin/sh
++
++#
++# Copyright © 2015 the original authors.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      https://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++# SPDX-License-Identifier: Apache-2.0
++#
++
++##############################################################################
++#
++#   Gradle start up script for POSIX generated by Gradle.
++#
++#   Important for running:
++#
++#   (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
++#       noncompliant, but you have some other compliant shell such as ksh or
++#       bash, then to run this script, type that shell name before the whole
++#       command line, like:
++#
++#           ksh Gradle
++#
++#       Busybox and similar reduced shells will NOT work, because this script
++#       requires all of these POSIX shell features:
++#         * functions;
++#         * expansions «$var», «${var}», «${var:-default}», «${var+SET}»,
++#           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
++#         * compound commands having a testable exit status, especially «case»;
++#         * various built-in commands including «command», «set», and «ulimit».
++#
++#   Important for patching:
++#
++#   (2) This script targets any POSIX shell, so it avoids extensions provided
++#       by Bash, Ksh, etc; in particular arrays are avoided.
++#
++#       The "traditional" practice of packing multiple parameters into a
++#       space-separated string is a well documented source of bugs and security
++#       problems, so this is (mostly) avoided, by progressively accumulating
++#       options in "$@", and eventually passing that to Java.
++#
++#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
++#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
++#       see the in-line comments for details.
++#
++#       There are tweaks for specific operating systems such as AIX, CygWin,
++#       Darwin, MinGW, and NonStop.
++#
++#   (3) This script is generated from the Groovy template
++#       https://github.com/gradle/gradle/blob/HEAD/platforms/jvm/plugins-application/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
++#       within the Gradle project.
++#
++#       You can find Gradle at https://github.com/gradle/gradle/.
++#
++##############################################################################
++
++# Attempt to set APP_HOME
++
++# Resolve links: $0 may be a link
++app_path=$0
++
++# Need this for daisy-chained symlinks.
++while
++    APP_HOME=${app_path%"${app_path##*/}"}  # leaves a trailing /; empty if no leading path
++    [ -h "$app_path" ]
++do
++    ls=$( ls -ld "$app_path" )
++    link=${ls#*' -> '}
++    case $link in             #(
++      /*)   app_path=$link ;; #(
++      *)    app_path=$APP_HOME$link ;;
++    esac
++done
++
++# This is normally unused
++# shellcheck disable=SC2034
++APP_BASE_NAME=${0##*/}
++# Discard cd standard output in case $CDPATH is set (https://github.com/gradle/gradle/issues/25036)
++APP_HOME=$( cd -P "${APP_HOME:-./}" > /dev/null && printf '%s\n' "$PWD" ) || exit
++
++# Use the maximum available, or set MAX_FD != -1 to use that value.
++MAX_FD=maximum
++
++warn () {
++    echo "$*"
++} >&2
++
++die () {
++    echo
++    echo "$*"
++    echo
++    exit 1
++} >&2
++
++# OS specific support (must be 'true' or 'false').
++cygwin=false
++msys=false
++darwin=false
++nonstop=false
++case "$( uname )" in                #(
++  CYGWIN* )         cygwin=true  ;; #(
++  Darwin* )         darwin=true  ;; #(
++  MSYS* | MINGW* )  msys=true    ;; #(
++  NONSTOP* )        nonstop=true ;;
++esac
++
++
++
++# Determine the Java command to use to start the JVM.
++if [ -n "$JAVA_HOME" ] ; then
++    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
++        # IBM's JDK on AIX uses strange locations for the executables
++        JAVACMD=$JAVA_HOME/jre/sh/java
++    else
++        JAVACMD=$JAVA_HOME/bin/java
++    fi
++    if [ ! -x "$JAVACMD" ] ; then
++        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++    fi
++else
++    JAVACMD=java
++    if ! command -v java >/dev/null 2>&1
++    then
++        die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++    fi
++fi
++
++# Increase the maximum file descriptors if we can.
++if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
++    case $MAX_FD in #(
++      max*)
++        # In POSIX sh, ulimit -H is undefined. That's why the result is checked to see if it worked.
++        # shellcheck disable=SC2039,SC3045
++        MAX_FD=$( ulimit -H -n ) ||
++            warn "Could not query maximum file descriptor limit"
++    esac
++    case $MAX_FD in  #(
++      '' | soft) :;; #(
++      *)
++        # In POSIX sh, ulimit -n is undefined. That's why the result is checked to see if it worked.
++        # shellcheck disable=SC2039,SC3045
++        ulimit -n "$MAX_FD" ||
++            warn "Could not set maximum file descriptor limit to $MAX_FD"
++    esac
++fi
++
++# Collect all arguments for the java command, stacking in reverse order:
++#   * args from the command line
++#   * the main class name
++#   * -classpath
++#   * -D...appname settings
++#   * --module-path (only if needed)
++#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
++
++# For Cygwin or MSYS, switch paths to Windows format before running java
++if "$cygwin" || "$msys" ; then
++    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
++
++    JAVACMD=$( cygpath --unix "$JAVACMD" )
++
++    # Now convert the arguments - kludge to limit ourselves to /bin/sh
++    for arg do
++        if
++            case $arg in                                #(
++              -*)   false ;;                            # don't mess with options #(
++              /?*)  t=${arg#/} t=/${t%%/*}              # looks like a POSIX filepath
++                    [ -e "$t" ] ;;                      #(
++              *)    false ;;
++            esac
++        then
++            arg=$( cygpath --path --ignore --mixed "$arg" )
++        fi
++        # Roll the args list around exactly as many times as the number of
++        # args, so each arg winds up back in the position where it started, but
++        # possibly modified.
++        #
++        # NB: a `for` loop captures its iteration list before it begins, so
++        # changing the positional parameters here affects neither the number of
++        # iterations, nor the values presented in `arg`.
++        shift                   # remove old arg
++        set -- "$@" "$arg"      # push replacement arg
++    done
++fi
++
++
++# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
++DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
++
++# Collect all arguments for the java command:
++#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and optsEnvironmentVar are not allowed to contain shell fragments,
++#     and any embedded shellness will be escaped.
++#   * For example: A user cannot expect ${Hostname} to be expanded, as it is an environment variable and will be
++#     treated as '${Hostname}' itself on the command line.
++
++set -- \
++        "-Dorg.gradle.appname=$APP_BASE_NAME" \
++        -jar "$APP_HOME/gradle/wrapper/gradle-wrapper.jar" \
++        "$@"
++
++# Stop when "xargs" is not available.
++if ! command -v xargs >/dev/null 2>&1
++then
++    die "xargs is not available"
++fi
++
++# Use "xargs" to parse quoted args.
++#
++# With -n1 it outputs one arg per line, with the quotes and backslashes removed.
++#
++# In Bash we could simply go:
++#
++#   readarray ARGS < <( xargs -n1 <<<"$var" ) &&
++#   set -- "${ARGS[@]}" "$@"
++#
++# but POSIX shell has neither arrays nor command substitution, so instead we
++# post-process each arg (as a line of input to sed) to backslash-escape any
++# character that might be a shell metacharacter, then use eval to reverse
++# that process (while maintaining the separation between arguments), and wrap
++# the whole thing up as a single "set" statement.
++#
++# This will of course break if any of these variables contains a newline or
++# an unmatched quote.
++#
++
++eval "set -- $(
++        printf '%s\n' "$DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS" |
++        xargs -n1 |
++        sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
++        tr '\n' ' '
++    )" '"$@"'
++
++exec "$JAVACMD" "$@"
+diff --git a/gradlew.bat b/gradlew.bat
+new file mode 100644
+index 0000000..c4bdd3a
+--- /dev/null
++++ b/gradlew.bat
+@@ -0,0 +1,93 @@
++@rem
++@rem Copyright 2015 the original author or authors.
++@rem
++@rem Licensed under the Apache License, Version 2.0 (the "License");
++@rem you may not use this file except in compliance with the License.
++@rem You may obtain a copy of the License at
++@rem
++@rem      https://www.apache.org/licenses/LICENSE-2.0
++@rem
++@rem Unless required by applicable law or agreed to in writing, software
++@rem distributed under the License is distributed on an "AS IS" BASIS,
++@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++@rem See the License for the specific language governing permissions and
++@rem limitations under the License.
++@rem
++@rem SPDX-License-Identifier: Apache-2.0
++@rem
++
++@if "%DEBUG%"=="" @echo off
++@rem ##########################################################################
++@rem
++@rem  Gradle startup script for Windows
++@rem
++@rem ##########################################################################
++
++@rem Set local scope for the variables with windows NT shell
++if "%OS%"=="Windows_NT" setlocal
++
++set DIRNAME=%~dp0
++if "%DIRNAME%"=="" set DIRNAME=.
++@rem This is normally unused
++set APP_BASE_NAME=%~n0
++set APP_HOME=%DIRNAME%
++
++@rem Resolve any "." and ".." in APP_HOME to make it shorter.
++for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
++
++@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
++set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
++
++@rem Find java.exe
++if defined JAVA_HOME goto findJavaFromJavaHome
++
++set JAVA_EXE=java.exe
++%JAVA_EXE% -version >NUL 2>&1
++if %ERRORLEVEL% equ 0 goto execute
++
++echo. 1>&2
++echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH. 1>&2
++echo. 1>&2
++echo Please set the JAVA_HOME variable in your environment to match the 1>&2
++echo location of your Java installation. 1>&2
++
++goto fail
++
++:findJavaFromJavaHome
++set JAVA_HOME=%JAVA_HOME:"=%
++set JAVA_EXE=%JAVA_HOME%/bin/java.exe
++
++if exist "%JAVA_EXE%" goto execute
++
++echo. 1>&2
++echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME% 1>&2
++echo. 1>&2
++echo Please set the JAVA_HOME variable in your environment to match the 1>&2
++echo location of your Java installation. 1>&2
++
++goto fail
++
++:execute
++@rem Setup the command line
++
++
++
++@rem Execute Gradle
++"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
++
++:end
++@rem End local scope for the variables with windows NT shell
++if %ERRORLEVEL% equ 0 goto mainEnd
++
++:fail
++rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
++rem the _cmd.exe /c_ return code!
++set EXIT_CODE=%ERRORLEVEL%
++if %EXIT_CODE% equ 0 set EXIT_CODE=1
++if not ""=="%GRADLE_EXIT_CONSOLE%" exit %EXIT_CODE%
++exit /b %EXIT_CODE%
++
++:mainEnd
++if "%OS%"=="Windows_NT" endlocal
++
++:omega
+diff --git a/settings.gradle b/settings.gradle
+new file mode 100644
+index 0000000..71c393d
+--- /dev/null
++++ b/settings.gradle
+@@ -0,0 +1 @@
++rootProject.name = 'RecomendationSystem'
+diff --git a/src/main/java/com/example/RecomendationSystem/Controllers/MovieController.java b/src/main/java/com/example/RecomendationSystem/Controllers/MovieController.java
+new file mode 100644
+index 0000000..34a36d3
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Controllers/MovieController.java
+@@ -0,0 +1,52 @@
++package com.example.RecomendationSystem.Controllers;
++
++import java.util.List;
++
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.stereotype.Controller;
++import org.springframework.web.bind.annotation.DeleteMapping;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RestController;
++
++import com.example.RecomendationSystem.DTO.CreateMovieDTO;
++import com.example.RecomendationSystem.DTO.MovieResponseDTO;
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Service.MovieService;
++import com.example.RecomendationSystem.Service.RecomendationService;
++import com.example.RecomendationSystem.Service.UserService;
++@RestController
++public class MovieController {
++	
++	private RecomendationService recomendationService;
++	
++	private MovieService movieService;
++	
++	private UserService userService;
++	@Autowired
++	public MovieController(RecomendationService recomendationService,MovieService movieService,
++			UserService userService) {
++		this.movieService = movieService;
++		this.recomendationService = recomendationService;
++		this.userService = userService;
++	}
++	@PostMapping("/addMovie")
++	public void addMovie(@RequestBody List<CreateMovieDTO> createMovieDTO) {
++		for(CreateMovieDTO c : createMovieDTO) {
++		System.out.println( c.getTitle() + " " + c.getTypes() );
++		movieService.saveMovie( c );
++		}
++	}
++	@GetMapping("/getList")
++	public List<MovieResponseDTO> showMovieList(){
++		User user = userService.getUserById( 1 );
++		return recomendationService.createRecomendation( user );
++	}
++	@DeleteMapping("/deleteAllMovies")
++	public void deleteAll() {
++		movieService.deleteAll();
++	}
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Controllers/UserController.java b/src/main/java/com/example/RecomendationSystem/Controllers/UserController.java
+new file mode 100644
+index 0000000..640af82
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Controllers/UserController.java
+@@ -0,0 +1,26 @@
++package com.example.RecomendationSystem.Controllers;
++
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Service.UserService;
++
++@RestController
++public class UserController {
++	
++	private UserService userService;
++	
++	public UserController(UserService userService) {
++		this.userService = userService;
++	}
++	
++//	@PostMapping("/addUser")
++//	public void addUser() {
++//		User user = new User();
++//		user.setUsername( "ass" );
++//		userService.addUser( user );
++//	}
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Controllers/WatchedHistoryController.java b/src/main/java/com/example/RecomendationSystem/Controllers/WatchedHistoryController.java
+new file mode 100644
+index 0000000..05ddbc3
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Controllers/WatchedHistoryController.java
+@@ -0,0 +1,55 @@
++package com.example.RecomendationSystem.Controllers;
++
++import java.util.List;
++
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.web.bind.annotation.DeleteMapping;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RestController;
++
++import com.example.RecomendationSystem.DTO.CreateHistoryResponseDTO;
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Entity.WatchedHistory;
++import com.example.RecomendationSystem.Entity.Enum.Reaction;
++import com.example.RecomendationSystem.Service.MovieService;
++import com.example.RecomendationSystem.Service.UserService;
++import com.example.RecomendationSystem.Service.WatchedHistoryService;
++@RestController
++public class WatchedHistoryController {
++	
++	private WatchedHistoryService watchedHistoryService;
++	
++	private MovieService movieService;
++	
++	private UserService userService;
++	@Autowired
++	public WatchedHistoryController(WatchedHistoryService watchedHistoryService,MovieService movieService,
++			UserService userService) {
++		this.watchedHistoryService = watchedHistoryService;
++		this.movieService = movieService;
++		this.userService = userService;
++	}
++	@PostMapping("/addHistory")
++	public void addHistory(@RequestBody List<CreateHistoryResponseDTO> createHistoryResponseDTO) {
++		User user = userService.getUserById( 1 );
++		for(CreateHistoryResponseDTO c : createHistoryResponseDTO) {
++		watchedHistoryService.addHistory( user, c );
++		}
++	}
++	@GetMapping("/getHistory")
++	public List<WatchedHistory> getHistory() {
++		long userId = 1;
++		return watchedHistoryService.getHistory(userId);
++	}
++	@DeleteMapping("/deleteAllHistory")
++	public List<WatchedHistory> deleteAllHistory(){
++		return watchedHistoryService.deleteAll();
++	}
++	@DeleteMapping("/deleteHistoryById")
++	public List<WatchedHistory> deleteHistoryById(){
++		return watchedHistoryService.deleteAll();
++	}
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/DTO/CreateHistoryResponseDTO.java b/src/main/java/com/example/RecomendationSystem/DTO/CreateHistoryResponseDTO.java
+new file mode 100644
+index 0000000..d184ea2
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/DTO/CreateHistoryResponseDTO.java
+@@ -0,0 +1,17 @@
++package com.example.RecomendationSystem.DTO;
++
++import com.example.RecomendationSystem.Entity.Enum.Reaction;
++
++import lombok.Getter;
++import lombok.Setter;
++@Setter
++@Getter
++public class CreateHistoryResponseDTO {
++	
++	private long movieId;
++	
++	private long secondsWatched;
++	
++	private Reaction react;
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/DTO/CreateMovieDTO.java b/src/main/java/com/example/RecomendationSystem/DTO/CreateMovieDTO.java
+new file mode 100644
+index 0000000..1331284
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/DTO/CreateMovieDTO.java
+@@ -0,0 +1,19 @@
++package com.example.RecomendationSystem.DTO;
++
++import java.util.List;
++
++import com.example.RecomendationSystem.Entity.Enum.Type;
++
++import lombok.Getter;
++import lombok.Setter;
++@Setter
++@Getter
++public class CreateMovieDTO {
++	
++	private String title;
++	
++	private List<Type> types;
++	
++	private long duration;
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/DTO/MovieResponseDTO.java b/src/main/java/com/example/RecomendationSystem/DTO/MovieResponseDTO.java
+new file mode 100644
+index 0000000..ccd5176
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/DTO/MovieResponseDTO.java
+@@ -0,0 +1,7 @@
++package com.example.RecomendationSystem.DTO;
++
++import java.util.List;
++
++import com.example.RecomendationSystem.Entity.Enum.Type;
++
++public record MovieResponseDTO(Long id, String title, long durationOfMovieSeconds, double rating, double weight, List<Type> genres) {}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/Enum/CountStatus.java b/src/main/java/com/example/RecomendationSystem/Entity/Enum/CountStatus.java
+new file mode 100644
+index 0000000..48a9720
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/Enum/CountStatus.java
+@@ -0,0 +1,6 @@
++package com.example.RecomendationSystem.Entity.Enum;
++
++
++public enum CountStatus {
++NotCount,Count,Recount
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/Enum/Reaction.java b/src/main/java/com/example/RecomendationSystem/Entity/Enum/Reaction.java
+new file mode 100644
+index 0000000..31d38fe
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/Enum/Reaction.java
+@@ -0,0 +1,6 @@
++package com.example.RecomendationSystem.Entity.Enum;
++
++
++public enum Reaction{
++	liked,disliked,didntreact
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/Enum/RecentyType.java b/src/main/java/com/example/RecomendationSystem/Entity/Enum/RecentyType.java
+new file mode 100644
+index 0000000..8554280
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/Enum/RecentyType.java
+@@ -0,0 +1,6 @@
++package com.example.RecomendationSystem.Entity.Enum;
++
++
++public enum RecentyType {
++week,month,morethanmonths
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/Enum/Type.java b/src/main/java/com/example/RecomendationSystem/Entity/Enum/Type.java
+new file mode 100644
+index 0000000..36dfe01
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/Enum/Type.java
+@@ -0,0 +1,6 @@
++package com.example.RecomendationSystem.Entity.Enum;
++
++
++public enum Type{
++	HORROR,COMEDY,ACTION,DRAMA,FANTASY
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/Movie.java b/src/main/java/com/example/RecomendationSystem/Entity/Movie.java
+new file mode 100644
+index 0000000..4808bf7
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/Movie.java
+@@ -0,0 +1,54 @@
++package com.example.RecomendationSystem.Entity;
++
++import java.time.Duration;
++import java.util.List;
++
++import org.hibernate.annotations.CollectionType;
++
++import com.example.RecomendationSystem.Entity.Enum.Type;
++
++import jakarta.persistence.CascadeType;
++import jakarta.persistence.CollectionTable;
++import jakarta.persistence.ElementCollection;
++import jakarta.persistence.Entity;
++import jakarta.persistence.EnumType;
++import jakarta.persistence.Enumerated;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.persistence.JoinColumn;
++import jakarta.persistence.OneToOne;
++import jakarta.persistence.Table;
++import lombok.AllArgsConstructor;
++import lombok.Getter;
++import lombok.NoArgsConstructor;
++import lombok.RequiredArgsConstructor;
++import lombok.Setter;
++@Getter
++@Setter
++@AllArgsConstructor
++@NoArgsConstructor
++@Entity
++@Table(name = "movies")
++public class Movie {
++	
++	@Id
++	@GeneratedValue(strategy = GenerationType.IDENTITY)
++	private Long id;
++	
++	private String title;
++	@ElementCollection
++	@Enumerated(EnumType.STRING)
++	@CollectionTable(name = "movie_genres", joinColumns = @JoinColumn(name = "movie_id"))
++	private List<Type> type;
++	
++	private long durationOfMovieSeconds;
++	
++	private double rating;
++	
++	public Movie(String title, List<Type> type, long durationOfMovieSeconds) {
++		this.title = title;
++		this.type = type;
++		this.durationOfMovieSeconds = durationOfMovieSeconds;
++	}
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/User.java b/src/main/java/com/example/RecomendationSystem/Entity/User.java
+new file mode 100644
+index 0000000..fe7d8d6
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/User.java
+@@ -0,0 +1,32 @@
++package com.example.RecomendationSystem.Entity;
++
++import java.util.List;
++
++import jakarta.persistence.CascadeType;
++import jakarta.persistence.Entity;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.persistence.OneToMany;
++import jakarta.persistence.OneToOne;
++import jakarta.persistence.Table;
++import lombok.Getter;
++import lombok.Setter;
++
++@Getter
++@Setter
++@Entity
++@Table(name = "users")
++public class User {
++	@Id
++	@GeneratedValue(strategy = GenerationType.IDENTITY)
++	private Long id;
++	
++	private String username;
++	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
++	private List<WatchedHistory> history;
++	
++	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
++	private List<UserPreference> preferences;
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/UserPreference.java b/src/main/java/com/example/RecomendationSystem/Entity/UserPreference.java
+new file mode 100644
+index 0000000..96ab8c6
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/UserPreference.java
+@@ -0,0 +1,38 @@
++package com.example.RecomendationSystem.Entity;
++
++import java.time.LocalDate;
++import java.util.Date;
++
++import com.example.RecomendationSystem.Entity.Enum.Type;
++
++import jakarta.persistence.Entity;
++import jakarta.persistence.EnumType;
++import jakarta.persistence.Enumerated;
++import jakarta.persistence.FetchType;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.persistence.JoinColumn;
++import jakarta.persistence.ManyToOne;
++import jakarta.persistence.Table;
++import jakarta.persistence.UniqueConstraint;
++import lombok.Getter;
++import lombok.Setter;
++@Setter
++@Getter
++@Entity
++@Table(uniqueConstraints = {@UniqueConstraint(columnNames = {"user_id","type"})})
++public class UserPreference {
++	@Id
++	@GeneratedValue(strategy = GenerationType.IDENTITY)
++	private Long id;
++	@JoinColumn(name = "user_id")
++	@ManyToOne(fetch = FetchType.LAZY)
++	private User user;
++	@Enumerated(EnumType.STRING)
++	private Type type;
++	
++	private double weight;
++	
++	private LocalDate lastUpdate;
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Entity/WatchedHistory.java b/src/main/java/com/example/RecomendationSystem/Entity/WatchedHistory.java
+new file mode 100644
+index 0000000..c8da0c0
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Entity/WatchedHistory.java
+@@ -0,0 +1,58 @@
++package com.example.RecomendationSystem.Entity;
++
++import java.time.Duration;
++import java.time.LocalDate;
++import java.util.List;
++
++import org.hibernate.annotations.Fetch;
++
++import com.example.RecomendationSystem.Entity.Enum.CountStatus;
++import com.example.RecomendationSystem.Entity.Enum.Reaction;
++import com.example.RecomendationSystem.Entity.Enum.Type;
++
++import jakarta.persistence.CascadeType;
++import jakarta.persistence.Entity;
++import jakarta.persistence.EnumType;
++import jakarta.persistence.Enumerated;
++import jakarta.persistence.FetchType;
++import jakarta.persistence.GeneratedValue;
++import jakarta.persistence.GenerationType;
++import jakarta.persistence.Id;
++import jakarta.persistence.JoinColumn;
++import jakarta.persistence.ManyToOne;
++import jakarta.persistence.OneToMany;
++import jakarta.persistence.OneToOne;
++import lombok.AllArgsConstructor;
++import lombok.Getter;
++import lombok.NoArgsConstructor;
++import lombok.Setter;
++@Getter
++@Setter
++@AllArgsConstructor
++@NoArgsConstructor
++@Entity
++public class WatchedHistory {
++	@Id
++	@GeneratedValue(strategy = GenerationType.IDENTITY)
++	private Long id;
++	
++	@ManyToOne(fetch = FetchType.LAZY)
++	@JoinColumn(name = "user_id")
++	private User user;
++	
++	@ManyToOne(fetch = FetchType.LAZY)
++	@JoinColumn(name = "movie_id")
++	private Movie movie;
++	
++	@Enumerated(EnumType.STRING)
++	private Reaction react = Reaction.didntreact;
++	
++	private LocalDate whenWatched;
++	
++	private long durationSeconds;
++	
++	private int timesWatched;
++	
++	@Enumerated(EnumType.STRING)
++	private CountStatus status = CountStatus.NotCount;
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/RecomendationSystemApplication.java b/src/main/java/com/example/RecomendationSystem/RecomendationSystemApplication.java
+new file mode 100644
+index 0000000..c244a70
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/RecomendationSystemApplication.java
+@@ -0,0 +1,13 @@
++package com.example.RecomendationSystem;
++
++import org.springframework.boot.SpringApplication;
++import org.springframework.boot.autoconfigure.SpringBootApplication;
++
++@SpringBootApplication
++public class RecomendationSystemApplication {
++
++	public static void main(String[] args) {
++		SpringApplication.run(RecomendationSystemApplication.class, args);
++	}
++
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Repository/MovieRepository.java b/src/main/java/com/example/RecomendationSystem/Repository/MovieRepository.java
+new file mode 100644
+index 0000000..a970277
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Repository/MovieRepository.java
+@@ -0,0 +1,21 @@
++package com.example.RecomendationSystem.Repository;
++
++import java.util.List;
++import java.util.Optional;
++
++import org.springframework.data.jpa.repository.JpaRepository;
++import org.springframework.stereotype.Repository;
++
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.WatchedHistory;
++@Repository
++public interface MovieRepository extends JpaRepository<Movie, Long>{
++	
++	Optional<Movie> getMovieById(long id);
++	
++	Optional<Movie> getMovieByTitle(String title);
++	
++	public List<Movie> findTop100ByIdNotInOrderByRatingDesc(List<Long> ids);
++	
++	public List<Movie> findTop100OrderByRatingDesc();
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Repository/UserRepository.java b/src/main/java/com/example/RecomendationSystem/Repository/UserRepository.java
+new file mode 100644
+index 0000000..05ac4d0
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Repository/UserRepository.java
+@@ -0,0 +1,14 @@
++package com.example.RecomendationSystem.Repository;
++
++import java.util.Optional;
++
++import org.springframework.data.jpa.repository.JpaRepository;
++import org.springframework.stereotype.Repository;
++
++import com.example.RecomendationSystem.Entity.User;
++@Repository
++public interface UserRepository extends JpaRepository<User, Long>{
++	
++	public Optional<User> getUsersById(long id);
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Repository/WatchedHistoryRepository.java b/src/main/java/com/example/RecomendationSystem/Repository/WatchedHistoryRepository.java
+new file mode 100644
+index 0000000..f7ba3ef
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Repository/WatchedHistoryRepository.java
+@@ -0,0 +1,27 @@
++package com.example.RecomendationSystem.Repository;
++
++import java.util.List;
++
++import org.springframework.data.jpa.repository.JpaRepository;
++import org.springframework.data.jpa.repository.Modifying;
++import org.springframework.data.jpa.repository.Query;
++import org.springframework.data.repository.query.Param;
++import org.springframework.stereotype.Repository;
++
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Entity.WatchedHistory;
++import com.example.RecomendationSystem.Entity.Enum.CountStatus;
++@Repository
++public interface WatchedHistoryRepository extends JpaRepository<WatchedHistory, Long>{
++	@Query("Select w from WatchedHistory w Join Fetch w.movie where w.user.id =: userId")
++	public List<WatchedHistory> getByUserId(@Param("userId") long userid);
++	@Modifying 
++	@Query("DELETE FROM WatchedHistory w WHERE w.user.id = :userId")
++	public void deleteAllByUserId(@Param("userId") long userid);
++	
++	public void deleteWatchedHistoryByUserIdAndMovieId(long userid, long movieId);
++	@Query("Select w from WatchedHistory w Join Fetch w.movie where w.user.id =: userId AND w.status =: status")
++	public List<WatchedHistory> getByUserIdAndStatus(@Param("userId") long userid,@Param("status") CountStatus status);
++	
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Service/InterestScoringService.java b/src/main/java/com/example/RecomendationSystem/Service/InterestScoringService.java
+new file mode 100644
+index 0000000..87baccf
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Service/InterestScoringService.java
+@@ -0,0 +1,141 @@
++package com.example.RecomendationSystem.Service;
++
++import java.time.Duration;
++import java.time.LocalDate;
++import java.time.temporal.ChronoUnit;
++import java.util.Date;
++import java.util.EnumMap;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++import org.springframework.stereotype.Service;
++
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Entity.UserPreference;
++import com.example.RecomendationSystem.Entity.WatchedHistory;
++import com.example.RecomendationSystem.Entity.Enum.CountStatus;
++import com.example.RecomendationSystem.Entity.Enum.Reaction;
++import com.example.RecomendationSystem.Entity.Enum.RecentyType;
++import com.example.RecomendationSystem.Entity.Enum.Type;
++@Service
++public class InterestScoringService {
++	
++	private WatchedHistoryService historyService;
++	
++	private Map<Reaction, Double> react;
++	private Map<RecentyType, Double> dates;
++	
++	public InterestScoringService(WatchedHistoryService historyService) {
++		this.historyService = historyService;
++		
++		react = new EnumMap<>( Reaction.class );
++		react.put(Reaction.didntreact, 0.0);
++		react.put(Reaction.disliked, -0.1);
++		react.put(Reaction.liked, 0.2);
++		
++		dates = new EnumMap<>(RecentyType.class);
++		dates.put(RecentyType.week, 0.6);
++		dates.put(RecentyType.month, 0.3);
++		dates.put(RecentyType.morethanmonths, 0.1);
++	}
++	
++	public List<UserPreference> calculateInterest(User user, List<UserPreference> preferences) {
++		
++		Map<Type, UserPreference> mapType = new HashMap<>();
++		for(UserPreference preference : preferences) {
++			mapType.put( preference.getType(), preference );
++		}
++		
++		List<WatchedHistory> history = historyService.getHistory(user.getId());
++		for(WatchedHistory watchedHistory : history) {
++			if(watchedHistory.getStatus()!=CountStatus.Count) {
++			double weight = calculationContribution( watchedHistory );
++			List<Type> types = watchedHistory.getMovie().getType();
++			for(Type type : types) {
++				
++				UserPreference userPreference = mapType.get( type );
++				
++				if(userPreference!=null) {
++					double nweight = userPreference.getWeight()+weight;
++					userPreference.setWeight( nweight );
++					userPreference.setLastUpdate( LocalDate.now() );
++				}else {
++					userPreference = new UserPreference();
++					userPreference.setType( type );
++					userPreference.setUser( user );
++					userPreference.setWeight( weight );
++					userPreference.setLastUpdate( LocalDate.now() );
++					mapType.put( type, userPreference );
++					preferences.add( userPreference );
++				}
++//				for(UserPreference userPreference : preferences) {
++//					if(userPreference.getType().equals( type )) {
++//						preference = userPreference;
++//						break;
++//					}
++//				}
++//				if(preference!=null) {
++//					double decay = 0.9;
++//					double newWeight = preference.getWeight() * decay + weight;
++//					preference.setLastUpdate( LocalDate.now() );
++//					preference.setWeight( newWeight );
++//				}else {
++//					preference = new UserPreference();
++//					preference.setType( type );
++//					preference.setUser( user );
++//					preference.setWeight( weight );
++//					preference.setLastUpdate( LocalDate.now() );
++//					preferences.add( preference );
++//				}
++			}
++			watchedHistory.setStatus( CountStatus.Count );
++			}
++		}
++		return preferences;
++	}
++	private double calculationContribution(WatchedHistory history) {
++		double weight = getReact(history.getReact())+getDuration(history)+getDate(history.getWhenWatched());
++		double finalWeight = weight*getTimesWatched(history.getTimesWatched());
++		return finalWeight;
++	}
++	
++	private double getReact(Reaction reaction) {
++		return react.get( reaction );
++	}
++	
++	private double getDate(LocalDate date) {
++		LocalDate dateNow = LocalDate.now();
++		return dates.get( getRecent( date, dateNow ) );
++	}
++	
++	private RecentyType getRecent(LocalDate date1,LocalDate date2) {
++		long e = ChronoUnit.DAYS.between( date1, date2 );
++		if(e<=7) {
++			return RecentyType.week;
++		}else if (e <= 30) {
++			return RecentyType.month;
++		}else
++			return RecentyType.morethanmonths;
++	}
++	
++	private double getDuration(WatchedHistory history) {
++		Movie movie = history.getMovie();
++		double procent = (double) history.getDurationSeconds()/movie.getDurationOfMovieSeconds();
++		if(procent<0.3) {
++			return -0.1;
++		}else if(procent<=0.5) {
++			return 0.2;
++		}else if(procent<=0.7) {
++			return 0.5;
++		}else 
++			return 1.0;
++	}
++	
++	private double getTimesWatched(int timesWatched) {
++		return Math.log10( timesWatched + 1);
++	}
++	
++	
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Service/MovieService.java b/src/main/java/com/example/RecomendationSystem/Service/MovieService.java
+new file mode 100644
+index 0000000..0ad81bc
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Service/MovieService.java
+@@ -0,0 +1,53 @@
++package com.example.RecomendationSystem.Service;
++
++import java.time.Duration;
++import java.util.List;
++
++import org.springframework.stereotype.Service;
++
++import com.example.RecomendationSystem.DTO.CreateMovieDTO;
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Repository.MovieRepository;
++import com.example.RecomendationSystem.Repository.WatchedHistoryRepository;
++@Service
++public class MovieService {
++	
++	private MovieRepository movieRepository;
++	
++	private WatchedHistoryService historyService;
++	
++	public MovieService(MovieRepository movieRepository,WatchedHistoryService historyService) {
++		this.movieRepository = movieRepository;
++		this.historyService = historyService;
++	}
++	
++	public Movie getById(long id) {
++		return movieRepository.getMovieById( id ).orElse( null );
++	}
++	
++	public Movie getByTitle(String title) {
++		return movieRepository.getMovieByTitle( title ).orElse( null );
++	}
++	
++	public Movie saveMovie(CreateMovieDTO createMovieDTO) {
++		Movie movie = new Movie(createMovieDTO.getTitle(),createMovieDTO.getTypes(),
++				 createMovieDTO.getDuration() );
++		System.out.println( createMovieDTO.getTitle() +" "+ createMovieDTO.getTypes() );
++		return movieRepository.save( movie );
++	}
++	public List<Movie> getAll(){
++		return movieRepository.findAll();
++	}
++	
++	public List<Movie> getAllUnWatched(List<Long> ids){
++		if(ids.isEmpty()) {
++			return movieRepository.findTop100OrderByRatingDesc();
++		}
++		return movieRepository.findTop100ByIdNotInOrderByRatingDesc( ids );
++	}
++	
++	public void deleteAll() {
++		movieRepository.deleteAll();
++	}
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Service/RecomendationService.java b/src/main/java/com/example/RecomendationSystem/Service/RecomendationService.java
+new file mode 100644
+index 0000000..f949652
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Service/RecomendationService.java
+@@ -0,0 +1,48 @@
++package com.example.RecomendationSystem.Service;
++
++import java.util.ArrayList;
++import java.util.Comparator;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.stream.Collector;
++import java.util.stream.Collectors;
++
++import org.springframework.stereotype.Service;
++
++import com.example.RecomendationSystem.DTO.MovieResponseDTO;
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Entity.UserPreference;
++import com.example.RecomendationSystem.Entity.Enum.Type;
++@Service
++public class RecomendationService {
++	
++	private InterestScoringService interestScoringService;
++	
++	private MovieService movieService;
++	
++	private WatchedHistoryService historyService;
++	
++	public RecomendationService(MovieService movieService,InterestScoringService interestScoringService,
++			WatchedHistoryService historyService) {
++		this.interestScoringService = interestScoringService;
++		this.movieService = movieService;
++		this.historyService = historyService;
++	}
++	
++	public List<MovieResponseDTO> createRecomendation(User user){
++		List<UserPreference> userPreferences;
++		userPreferences = interestScoringService.calculateInterest( user, new ArrayList<>() );
++		Map<Type, Double> weights = userPreferences.stream()
++				.collect( Collectors.toMap( UserPreference::getType, UserPreference::getWeight ) );
++		List<Long> ids = historyService.getIdsWatchedMovies(user.getId());
++		List<Movie> movies = movieService.getAllUnWatched(ids);
++		
++		return movies.stream().map(movie -> {
++			double score = movie.getType().stream().mapToDouble(type -> weights.getOrDefault( type, 0.0 )).sum();
++			return new MovieResponseDTO( movie.getId(), movie.getTitle(),
++					movie.getDurationOfMovieSeconds(), movie.getRating(), score, movie.getType());
++		}).sorted(Comparator.comparingDouble(MovieResponseDTO::weight).reversed()).limit( 20 ).toList();
++	}
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Service/UserService.java b/src/main/java/com/example/RecomendationSystem/Service/UserService.java
+new file mode 100644
+index 0000000..645fe19
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Service/UserService.java
+@@ -0,0 +1,24 @@
++package com.example.RecomendationSystem.Service;
++
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.stereotype.Service;
++
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Repository.UserRepository;
++@Service
++public class UserService {
++	
++	private UserRepository userRepository;
++
++	public UserService(UserRepository userRepository) {
++		this.userRepository = userRepository;
++	}
++	
++	public User getUserById(long id) {
++		return userRepository.getUsersById( id ).orElse( null );
++	}
++	
++	public User addUser(User user) {
++		return userRepository.save( user );
++	}
++}
+diff --git a/src/main/java/com/example/RecomendationSystem/Service/WatchedHistoryService.java b/src/main/java/com/example/RecomendationSystem/Service/WatchedHistoryService.java
+new file mode 100644
+index 0000000..5e7bb65
+--- /dev/null
++++ b/src/main/java/com/example/RecomendationSystem/Service/WatchedHistoryService.java
+@@ -0,0 +1,62 @@
++package com.example.RecomendationSystem.Service;
++
++import java.time.Duration;
++import java.time.LocalDate;
++import java.util.Date;
++import java.util.List;
++
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++
++import com.example.RecomendationSystem.DTO.CreateHistoryResponseDTO;
++import com.example.RecomendationSystem.Entity.Movie;
++import com.example.RecomendationSystem.Entity.User;
++import com.example.RecomendationSystem.Entity.WatchedHistory;
++import com.example.RecomendationSystem.Entity.Enum.CountStatus;
++import com.example.RecomendationSystem.Entity.Enum.Reaction;
++import com.example.RecomendationSystem.Repository.WatchedHistoryRepository;
++@Service
++public class WatchedHistoryService {
++	
++	private WatchedHistoryRepository historyRepository;
++	
++	private MovieService movieService;
++	
++	public WatchedHistoryService (MovieService movieService,WatchedHistoryRepository historyRepository) {
++		this.movieService = movieService;
++		this.historyRepository = historyRepository;
++	}
++	
++	public List<WatchedHistory> getHistory(long userId) {
++		return historyRepository.getByUserId( userId );
++	}
++	public List<WatchedHistory> getHistoryForScorting(long userId) {
++		return historyRepository.getByUserIdAndStatus( userId, CountStatus.NotCount );
++	}
++	public List<Long> getIdsWatchedMovies(long userId){
++		return getHistory( userId).stream().map(h -> h.getMovie().getId()).toList();
++	}
++	public WatchedHistory addHistory(User user, CreateHistoryResponseDTO responseDTO) {
++		Movie movie = movieService.getById( responseDTO.getMovieId() );
++		WatchedHistory history = new WatchedHistory();
++		history.setDurationSeconds( responseDTO.getSecondsWatched() );
++		history.setMovie( movie );
++		history.setReact( responseDTO.getReact() );
++		history.setTimesWatched( 1 );
++		history.setUser( user );
++		history.setWhenWatched( LocalDate.now() );
++		return historyRepository.save( history );
++	}
++	@Transactional
++	public List<WatchedHistory> deleteAll(){
++		long userId = 1;
++		historyRepository.deleteAllByUserId( userId );
++		return historyRepository.getByUserId(userId);
++	}
++	
++	public List<WatchedHistory> deleteById(long movieId){
++		long userId = 1;
++		historyRepository.deleteWatchedHistoryByUserIdAndMovieId( userId,movieId );
++		return historyRepository.getByUserId(userId);
++	}
++}
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+new file mode 100644
+index 0000000..63985fd
+--- /dev/null
++++ b/src/main/resources/application.properties
+@@ -0,0 +1,9 @@
++spring.application.name=RecomendationSystem
++
++spring.datasource.url=jdbc:postgresql://localhost:5433/RecomendSystem
++spring.datasource.username=postgres
++spring.datasource.password=192837
++spring.datasource.driver-class-name=org.postgresql.Driver
++spring.jpa.hibernate.ddl-auto=update
++spring.jpa.show-sql=true
++spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+\ No newline at end of file
+diff --git a/src/test/java/com/example/RecomendationSystem/RecomendationSystemApplicationTests.java b/src/test/java/com/example/RecomendationSystem/RecomendationSystemApplicationTests.java
+new file mode 100644
+index 0000000..a40ddd8
+--- /dev/null
++++ b/src/test/java/com/example/RecomendationSystem/RecomendationSystemApplicationTests.java
+@@ -0,0 +1,13 @@
++package com.example.RecomendationSystem;
++
++import org.junit.jupiter.api.Test;
++import org.springframework.boot.test.context.SpringBootTest;
++
++@SpringBootTest
++class RecomendationSystemApplicationTests {
++
++	@Test
++	void contextLoads() {
++	}
++
++}

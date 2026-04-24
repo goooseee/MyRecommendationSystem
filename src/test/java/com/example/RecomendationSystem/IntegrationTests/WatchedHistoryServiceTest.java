@@ -19,7 +19,6 @@ import com.example.RecomendationSystem.Entity.User;
 import com.example.RecomendationSystem.Entity.WatchedHistory;
 import com.example.RecomendationSystem.Entity.Enum.CountStatus;
 import com.example.RecomendationSystem.Entity.Enum.Reaction;
-import com.example.RecomendationSystem.Repository.UserPreferenceRepository;
 import com.example.RecomendationSystem.Repository.WatchedHistoryRepository;
 import com.example.RecomendationSystem.Service.WatchedHistoryService;
 @DataJpaTest
@@ -38,7 +37,7 @@ public class WatchedHistoryServiceTest {
 	
 	@BeforeEach
 	void setUp() {
-	    historyService = new WatchedHistoryService(historyRepository);
+	    historyService = new WatchedHistoryService(historyRepository, null);
 
 	    testUser = User.builder()
 	            .username("ivan")

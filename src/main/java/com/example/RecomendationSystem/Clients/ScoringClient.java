@@ -11,20 +11,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.example.RecomendationSystem.DTO.CreateHistoryDTORequest;
 import com.example.RecomendationSystem.DTO.CreateMovieDTORequest;
 import com.example.RecomendationSystem.DTO.ResponseDTO;
-import com.example.RecomendationSystem.DTO.RankingEngine.ScoringRequest;
-import com.example.RecomendationSystem.DTO.RankingEngine.UserPreferenceDTO;
 
-@FeignClient(name = "ranking-engine", url = "http://localhost:8081")
+@FeignClient(name = "ranking-engine", url = "http://ranking-engine:8082")
 public interface ScoringClient {
 	
-	@PostMapping("/api/v1/scoring/calculate")
-    void calculate(@RequestBody Long userId);
+//	@PostMapping("/api/v1/scoring/calculate")
+//    void calculate(@RequestBody Long userId);
 	
 	@GetMapping("/api/v1/scoring/getRecommend/{userId}")
 	ResponseDTO getRecommend(@PathVariable("userId") long userId);
 	
-	@PostMapping("/api/v1/scoring/addMovie")
-	void addMovie(@RequestBody CreateMovieDTORequest dto);
+//	@PostMapping("/api/v1/scoring/addMovie")
+//	void addMovie(@RequestBody CreateMovieDTORequest dto);
 	
 	@PostMapping("/api/v1/scoring/addHistory")
 	void createHistory(@RequestBody CreateHistoryDTORequest dto);

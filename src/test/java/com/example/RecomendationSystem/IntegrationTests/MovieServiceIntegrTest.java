@@ -17,7 +17,6 @@ import com.example.RecomendationSystem.Entity.User;
 import com.example.RecomendationSystem.Entity.Enum.Type;
 import com.example.RecomendationSystem.Repository.MovieRepository;
 import com.example.RecomendationSystem.Service.MovieService;
-import com.example.RecomendationSystem.Service.UserPreferenceService;
 
 @DataJpaTest
 @ActiveProfiles("test")
@@ -32,7 +31,7 @@ public class MovieServiceIntegrTest {
 	
 	@BeforeEach
 	void setUp() {
-		movieService = new MovieService( movieRepository );
+		movieService = new MovieService( movieRepository, null, null );
 	}
 	@Test
 	void shouldSaveMovie() {

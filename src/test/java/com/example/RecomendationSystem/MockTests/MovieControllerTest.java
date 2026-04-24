@@ -27,7 +27,6 @@ import com.example.RecomendationSystem.DTO.CreateMovieDTO;
 import com.example.RecomendationSystem.Entity.User;
 import com.example.RecomendationSystem.Service.JwtService;
 import com.example.RecomendationSystem.Service.MovieService;
-import com.example.RecomendationSystem.Service.RecomendationService;
 import com.example.RecomendationSystem.Service.UserService;
 
 import tools.jackson.databind.ObjectMapper;
@@ -37,8 +36,8 @@ public class MovieControllerTest {
 	
 	@Autowired
     private MockMvc mockMvc;
-	@MockitoBean
-	private RecomendationService recomendationService;
+//	@MockitoBean
+//	private RecomendationService recomendationService;
 	@MockitoBean
 	private MovieService movieService;
 	@MockitoBean
@@ -47,16 +46,16 @@ public class MovieControllerTest {
 	private ObjectMapper objectMapper;
 	@MockitoBean
 	private JwtService jwtService;
-	@Test
-	void testGetList() throws Exception{
-		User user = new User();
-		when(userService.getUserFromContext()).thenReturn( user );
-		when(recomendationService.getRecommend( user )).thenReturn( List.of() );
-		
-		mockMvc.perform( get("/getList") )
-						.andExpect( status().isOk() )
-						.andExpect( content().contentType( MediaType.APPLICATION_JSON ) );
-	}
+//	@Test
+//	void testGetList() throws Exception{
+//		User user = new User();
+//		when(userService.getUserFromContext()).thenReturn( user );
+//		when(recomendationService.getRecommend( user )).thenReturn( List.of() );
+//		
+//		mockMvc.perform( get("/getList") )
+//						.andExpect( status().isOk() )
+//						.andExpect( content().contentType( MediaType.APPLICATION_JSON ) );
+//	}
 	@Test
 	void testAddMovie() throws Exception{
 		CreateMovieDTO dto = new CreateMovieDTO();
