@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+          routes:
+            - id: main-service-route
+              uri: ${MAIN_URI:http://recomendation-system:8081}
+              predicates:
+                - name: Path
+                  args:
+                    patterns:
+                      - /api/movies
+                      - /api/movies/**
+                      - /api/activity/**
+                      - /api/users/**
+
+            - id: ranking-engine-route
+              uri: ${RANKING_URI:http://ranking-engine:8082}
+              predicates:
+                - name: Path
+                  args:
+                    patterns:
+                      - /api/recommendations/**
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.web.reactive.function.client: TRACE
