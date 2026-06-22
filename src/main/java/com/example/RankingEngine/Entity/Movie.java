@@ -30,10 +30,8 @@ import lombok.Setter;
 public class Movie {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	private Long movieId;
 	@ElementCollection
 	@Enumerated(EnumType.STRING)
 	@CollectionTable(name = "movie_genres", joinColumns = @JoinColumn(name = "movie_id"))

@@ -35,7 +35,7 @@ public class RankingEngineImpl implements RankingEngine{
 		if(userVector.isEmpty()) {
 			log.atInfo().log("[RankingEngine] giving user = {} candidates {} on rattings", userId, candidates.size());
 			return candidates
-					.stream().map(m -> new ScoredMovieDTO( m.getMovieId(), Map.of("rating",m.getRating()), m.getRating()/10.0 ))
+					.stream().map(m -> new ScoredMovieDTO( m.getId(), Map.of("rating",m.getRating()), m.getRating()/10.0 ))
 					.sorted(Comparator.comparing( ScoredMovieDTO::total ).reversed())
 					.toList();
 		}
@@ -68,13 +68,13 @@ public class RankingEngineImpl implements RankingEngine{
 		
 		double totalScore = (cosinus * PERSONAL_WEIGHTS) + (normalizeRating * RATING_WEIGHTS);
 		log.atTrace().log("[RankingFlow] Movie: {} | Cos: {} | Rating: {} | Total: {}", 
-	              movie.getMovieId(), String.format("%.2f", cosinus), normalizeRating, totalScore);
+	              movie.getId(), String.format("%.2f", cosinus), normalizeRating, totalScore);
 		//сделано для выравнивания общего мнения и мнения пользователя
 		Map<String, Double> weightsBreakdown = new HashMap<>();
 		weightsBreakdown.put( "cosine_match", cosinus );
 		weightsBreakdown.put( "global_rating", normalizeRating );
 		
-		return new ScoredMovieDTO( movie.getMovieId(), weightsBreakdown, totalScore );
+		return new ScoredMovieDTO( movie.getId(), weightsBreakdown, totalScore );
 	}
 
 }

@@ -22,7 +22,7 @@ public class GenerateCandidateImpl implements GenerateCandidate{
 	public List<Movie> getCandidate(Long userId) {
 		log.atInfo().log("[GenerateCandidate] Getting candidate for {}", userId);
 		System.out.println( movieRepository.findAll() );
-		return movieRepository.findAll();
+		return movieRepository.getTopCandidte( userId );
 		//return movieRepository.getTopCandidte(userId);
 	}
 

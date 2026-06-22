@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
@@ -22,31 +23,19 @@ public class RecommendationService {
 	private final GenerateCandidate generateCandidate;
 	
     private final RankingEngine rankingEngine;
-    
-    //private final RedisService redisService;
-    
+
+    @Cacheable(value = "recommendations", key = "#userId")
 	public ResponseDTO getRecommend(Long userId){	
-		
-		//List<MovieResponseDTO> scoredMovieDTO = redisService.getDataFromRedis( user.getId() );
-		
-//		if(scoredMovieDTO != null) {
-//			log.atInfo().log("[RecomendationService] Cache HIT for user {}", user.getId());
-//			return scoredMovieDTO;
-//		}
 		
 		log.atInfo().log("[RecomendationService] Cache MISS for user {}. Calculating recommendations...", userId);
 		
 		List<Movie> candidates = generateCandidate.getCandidate( userId );
-		System.out.println( candidates.toString() );
+		
 		List<ScoredMovieDTO> scoredMovie = rankingEngine.calculateWeights( userId, candidates );
-		System.out.println( scoredMovie.toString() );
+		
 		List<Long> movieId = scoredMovie.stream().map( s -> s.movieId() ) .toList();
 		
-		ResponseDTO dto = convert( userId, movieId );
-		
-		//redisService.addDataToRedis( user.getId(), movieResponseDTO );
-		
-		return dto;
+		return convert( userId, movieId );
 	}
 	
 	private ResponseDTO convert (Long userId, List<Long> movieId) {

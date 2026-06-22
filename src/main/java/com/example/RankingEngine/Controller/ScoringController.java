@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.RankingEngine.DTO.ResponseDTO;
-import com.example.RankingEngine.DTO.ScoringRequest;
 import com.example.RankingEngine.Entity.UserPreference;
 import com.example.RankingEngine.Entity.UserWatchedMovie;
 import com.example.RankingEngine.Service.InterestScoringService;

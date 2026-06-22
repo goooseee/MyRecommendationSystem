@@ -19,7 +19,7 @@ public class MovieSyncListener {
 	@RabbitListener(queues = RabbitMQConfig.MOVIE_QUEUE)
 	public void handleMovieSync(CreateMovieDTO dto) {
 		Movie movie = Movie.builder()
-				.movieId( dto.getMovieId() )
+				.id( dto.getMovieId() )
 				.rating( dto.getRating() )
 				.durationOfMovieSeconds( dto.getDurationOfMovieSeconds() )
 				.type( dto.getType() )
